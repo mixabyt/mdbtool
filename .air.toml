@@ -1,0 +1,29 @@
+# Режим "тільки ребілд": air стежить за .go-файлами і перезбирає ./mdbtool
+# на кожне збереження. Сам бінарник air не запускає (це CLI, не сервер) —
+# запускай ./mdbtool вручну в іншому терміналі, він завжди буде свіжим.
+root = "."
+tmp_dir = "tmp"
+
+[build]
+  # команда збірки — кладемо бінарник у корінь проєкту
+  cmd = "go build -o ./mdbtool ."
+  # "запускати" нічого не треба: true миттєво виходить з кодом 0
+  entrypoint = "true"
+  include_ext = ["go"]
+  exclude_dir = ["tmp", "assets", "scratchpad"]
+  exclude_regex = ["_test\\.go"]
+  # трохи почекати після збереження, щоб не білдити на кожен символ
+  delay = 500
+  # не перезапускати "процес" поки білд падає — побачиш помилку компіляції
+  stop_on_error = true
+
+[log]
+  time = false
+
+[color]
+  main = "magenta"
+  build = "yellow"
+  runner = "green"
+
+[misc]
+  clean_on_exit = false
